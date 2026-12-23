@@ -1,0 +1,52 @@
+---
+import SectionHead from './SectionHead.astro';
+import type { CvContent } from '../data/cv';
+
+interface Props {
+  content: CvContent;
+}
+
+const { content } = Astro.props;
+const { skills, sections } = content;
+---
+
+<section class="doc-section" id="skills" aria-labelledby="skills-title">
+  <SectionHead
+    id="skills"
+    index={sections.skills.index}
+    title={sections.skills.title}
+    meta={sections.skills.meta}
+  />
+
+  <div class="skill-groups">
+    {skills.groups.map((group) => (
+      <div class="skill-group">
+        <h3>{group.title}</h3>
+        <ul class="tag-list" aria-label={group.title}>
+          {group.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="skill-extras">
+    <div class="skill-extra">
+      <h3>{skills.languagesTitle}</h3>
+      <dl class="language-list">
+        {skills.languages.map((language) => (
+          <div>
+            <dt>{language.name}</dt>
+            <dd>{language.level}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="skill-extra">
+      <h3>{skills.interestsTitle}</h3>
+      <p class="interests-text">{skills.interests.join(' · ')}</p>
+    </div>
+  </div>
+</section>

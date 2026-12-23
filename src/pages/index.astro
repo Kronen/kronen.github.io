@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import DocHeader from '../components/DocHeader.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Credentials from '../components/Credentials.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { cv } from '../data/cv';
+
+const locale = 'en' as const;
+const content = cv[locale];
+---
+
+<BaseLayout locale={locale}>
+  <Header locale={locale} content={content} />
+  <main id="main" class="page-main wrap">
+    <div class="sheet">
+      <DocHeader content={content} />
+      <Experience content={content} />
+      <Skills content={content} />
+      <Credentials content={content} locale={locale} />
+      <Contact content={content} />
+    </div>
+  </main>
+  <Footer content={content} />
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { contactInfo, type CvContent } from '../data/cv';
+
+interface Props {
+  content: CvContent;
+}
+
+const { content } = Astro.props;
+const { contact, sections } = content;
+---
+
+<section class="doc-section doc-section--contact" id="contact" aria-labelledby="contact-title">
+  <SectionHead
+    id="contact"
+    index={sections.contact.index}
+    title={sections.contact.title}
+    meta={sections.contact.meta}
+  />
+
+  <dl class="contact-grid">
+    <div class="contact-item contact-item--email">
+      <dt>{contact.emailLabel}</dt>
+      <dd>
+        <a class="contact-value contact-value--large" href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
+      </dd>
+    </div>
+    <div class="contact-item">
+      <dt>{contact.phoneLabel}</dt>
+      <dd><a class="contact-value" href={contactInfo.phoneHref}>{contactInfo.phoneDisplay}</a></dd>
+    </div>
+    <div class="contact-item">
+      <dt>{contact.locationLabel}</dt>
+      <dd><span class="contact-value">{contact.locationValue}</span></dd>
+    </div>
+    <div class="contact-item">
+      <dt>{contact.linkedinLabel}</dt>
+      <dd>
+        <a class="contact-value" href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer">
+          {contactInfo.linkedinDisplay}
+          <Icon name="arrow-up-right" size={13} />
+        </a>
+      </dd>
+    </div>
+    <div class="contact-item">
+      <dt>{contact.githubLabel}</dt>
+      <dd>
+        <a class="contact-value" href={contactInfo.github} target="_blank" rel="noopener noreferrer">
+          {contactInfo.githubDisplay}
+          <Icon name="arrow-up-right" size={13} />
+        </a>
+      </dd>
+    </div>
+    <div class="contact-item">
+      <dt>{contact.pdfLabel}</dt>
+      <dd>
+        <a class="contact-value" href={contact.pdfHref} download={contact.pdfName}>
+          <Icon name="download" size={15} />
+          {content.doc.pdfLabel}
+        </a>
+      </dd>
+    </div>
+  </dl>
+</section>

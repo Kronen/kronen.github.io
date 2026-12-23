@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kronen.github.io/sitemap-index.xml

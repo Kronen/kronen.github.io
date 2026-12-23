@@ -1,0 +1,69 @@
+---
+import SectionHead from './SectionHead.astro';
+import type { CvContent } from '../data/cv';
+
+interface Props {
+  content: CvContent;
+}
+
+const { content } = Astro.props;
+const { experience, sections } = content;
+---
+
+<section class="doc-section" id="experience" aria-labelledby="experience-title">
+  <SectionHead
+    id="experience"
+    index={sections.experience.index}
+    title={sections.experience.title}
+    meta={sections.experience.meta}
+  />
+
+  <div class="roles">
+    {experience.roles.map((role) => (
+      <article class="role">
+        <p class="role__period">{role.period}</p>
+
+        <div class="role__body">
+          <header class="role__header">
+            <h3 class="role__title">{role.title}</h3>
+            <p class="role__company">
+              <span class="role__company-name">{role.company}</span>
+              <span class="role__dot" aria-hidden="true">·</span>
+              <span>{role.location}</span>
+            </p>
+          </header>
+
+          <p class="role__summary">{role.summary}</p>
+
+          {role.sections?.map((block) => (
+            <div class="role__block">
+              {block.heading && <h4 class="role__block-title">{block.heading}</h4>}
+              {block.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              {block.items && (
+                <ul class="role__clients">
+                  {block.items.map((client) => (
+                    <li>
+                      <strong>{client.name}</strong>
+                      <span>{client.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+
+          {role.tags && (
+            <div class="role__stack">
+              <span class="role__stack-label">{experience.stackLabel}</span>
+              <ul class="tag-list" aria-label={experience.stackLabel}>
+                {role.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import type { CvContent, Locale } from '../data/cv';
+
+interface Props {
+  locale: Locale;
+  content: CvContent;
+}
+
+const { locale, content } = Astro.props;
+const homeHref = locale === 'en' ? '/' : '/es/';
+const alternateHref = locale === 'en' ? '/es/' : '/';
+const alternateCode = locale === 'en' ? 'ES' : 'EN';
+const alternateLang = locale === 'en' ? 'es' : 'en';
+const currentCode = locale === 'en' ? 'EN' : 'ES';
+---
+
+<header class="site-header" id="top">
+  <div class="wrap site-header__inner">
+    <a class="brand" href={homeHref}>{content.doc.titleFirst} {content.doc.titleLast}</a>
+
+    <nav class="site-nav" aria-label={content.nav.label}>
+      {content.nav.items.map((item) => (
+        <a class="site-nav__link" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="site-header__actions">
+      <nav class="lang-switch" aria-label={content.nav.languageLabel}>
+        <span class="lang-switch__current" aria-current="true">{currentCode}</span>
+        <span class="lang-switch__rule" aria-hidden="true">/</span>
+        <a
+          class="lang-switch__link"
+          href={alternateHref}
+          hreflang={alternateLang}
+          lang={alternateLang}
+          aria-label={content.nav.otherLanguageLabel}
+        >
+          {alternateCode}
+        </a>
+      </nav>
+
+      <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label={content.nav.switchToDark}>
+        <span class="theme-toggle__sun"><Icon name="sun" size={17} /></span>
+        <span class="theme-toggle__moon"><Icon name="moon" size={17} /></span>
+      </button>
+
+      <a
+        class="header-pdf"
+        href={content.doc.pdfHref}
+        download={content.doc.pdfName}
+        aria-label={content.nav.downloadAria}
+      >
+        <Icon name="download" size={15} />
+        <span>{content.nav.pdfShort}</span>
+      </a>
+
+      <details class="mobile-nav" data-mobile-nav>
+        <summary class="icon-button mobile-nav__toggle" aria-label={`${content.nav.openMenu} / ${content.nav.closeMenu}`}>
+          <span class="mobile-nav__open"><Icon name="menu" size={19} /></span>
+          <span class="mobile-nav__close"><Icon name="close" size={19} /></span>
+        </summary>
+        <div class="mobile-nav__panel">
+          <nav class="mobile-nav__links" aria-label={content.nav.label}>
+            {content.nav.items.map((item, index) => (
+              <a href={item.href}>
+                <span class="mobile-nav__index">{String(index + 1).padStart(2, '0')}</span>
+                {item.label}
+                <Icon name="arrow-right" size={17} />
+              </a>
+            ))}
+          </nav>
+          <div class="mobile-nav__footer">
+            <a class="mobile-nav__pdf" href={content.doc.pdfHref} download={content.doc.pdfName}>
+              <Icon name="download" size={16} />
+              {content.doc.pdfLabel}
+            </a>
+            <a class="mobile-nav__lang" href={alternateHref} hreflang={alternateLang} lang={alternateLang}>
+              {content.nav.otherLanguageLabel}
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

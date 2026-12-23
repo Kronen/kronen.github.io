@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import profileImage from '../assets/profile.png';
+import Icon from './Icon.astro';
+import { contactInfo, type CvContent } from '../data/cv';
+
+interface Props {
+  content: CvContent;
+}
+
+const { content } = Astro.props;
+const { doc } = content;
+---
+
+<header class="doc-header" aria-labelledby="doc-title">
+  <div class="doc-header__top">
+    <div class="doc-header__main">
+      <p class="doc-header__eyebrow">{doc.eyebrow}</p>
+      <h1 id="doc-title" class="doc-header__name">
+        <span>{doc.titleFirst}</span> <span class="doc-header__surname">{doc.titleLast}</span>
+      </h1>
+      <p class="doc-header__role">{doc.role}</p>
+      <p class="doc-header__statement">{doc.statement}</p>
+    </div>
+
+    <div class="doc-header__photo">
+      <Image
+        src={profileImage}
+        alt={doc.imageAlt}
+        widths={[88, 128]}
+        sizes="104px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+
+  <ul class="doc-contact" aria-label={content.sections.contact.title}>
+    <li>
+      <a href={`mailto:${contactInfo.email}`}>
+        <Icon name="mail" size={15} />
+        <span>{contactInfo.email}</span>
+      </a>
+    </li>
+    <li>
+      <a href={contactInfo.phoneHref}>
+        <Icon name="phone" size={15} />
+        <span>{contactInfo.phoneDisplay}</span>
+      </a>
+    </li>
+    <li>
+      <span>
+        <Icon name="map-pin" size={15} />
+        <span>{doc.location}</span>
+      </span>
+    </li>
+    <li>
+      <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer">
+        <Icon name="linkedin" size={14} />
+        <span>LinkedIn</span>
+      </a>
+    </li>
+    <li>
+      <a href={contactInfo.github} target="_blank" rel="noopener noreferrer">
+        <Icon name="github" size={15} />
+        <span>GitHub</span>
+      </a>
+    </li>
+    <li>
+      <a href={doc.pdfHref} download={doc.pdfName}>
+        <Icon name="download" size={15} />
+        <span>{doc.pdfLabel}</span>
+      </a>
+    </li>
+  </ul>
+</header>
